@@ -31,8 +31,8 @@ bump:
 	@python3 $(BUMP) "$(MANIFEST)" $(RELEASE)
 
 release:
-	@$(MAKE) bump RELEASE=$(RELEASE)
 	@test -z "$$(git status --porcelain --untracked-files=no)" || (echo "Commit or stash other changes first."; exit 1)
+	@$(MAKE) bump RELEASE=$(RELEASE)
 	@ver=$$(python3 -c "import json; print(json.load(open('$(MANIFEST)'))['version'])"); \
 	git add "$(MANIFEST)"; \
 	git commit -m "chore: release $$ver"; \
