@@ -59,6 +59,12 @@ Przykłady: `custom_components/edupage_menu/examples/lovelace_jadlospis_dnia.yam
 | `sensor.*` (następny dzień) | Następny dzień szkolny (weekend → poniedziałek) |
 | `calendar.*` | Kalendarz |
 
+## Wydanie (HACS)
+
+GitHub → **Actions** → **Release** → uruchom workflow (`patch` / `minor` / `major`) — bump `manifest.json`, tag, GitHub Release.
+
+Lokalnie: `make release`, potem `make publish`.
+
 ## Licencja
 
 [MIT](LICENSE)

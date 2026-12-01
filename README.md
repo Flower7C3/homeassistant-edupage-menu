@@ -59,6 +59,12 @@ See `custom_components/edupage_menu/examples/lovelace_jadlospis_dnia.yaml`.
 | `sensor.*` (next school day) | Next school day (weekend → Monday) |
 | `calendar.*` | Calendar entries |
 
+## Release (HACS)
+
+GitHub → **Actions** → **Release** → Run workflow → `patch` / `minor` / `major` (bumps `manifest.json`, git tag, GitHub Release).
+
+Locally: `make release` then `make publish` from the repo root.
+
 ## License
 
 [MIT](LICENSE)

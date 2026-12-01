@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Semver bump in manifest.json
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump manifest.json
+        id: bump
+        run: |
+          manifest="custom_components/edupage_menu/manifest.json"
+          version="$(python3 scripts/bump_manifest.py "${manifest}" "${{ inputs.bump }}")"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and tag
+        run: |
+          git add custom_components/edupage_menu/manifest.json
+          git commit -m "chore: release ${{ steps.bump.outputs.version }}"
+          git tag -a "${{ steps.bump.outputs.version }}" -m "EduPage Menu ${{ steps.bump.outputs.version }}"
+
+      - name: Push main and tag
+        run: |
+          git push origin main
+          git push origin "${{ steps.bump.outputs.version }}"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${{ steps.bump.outputs.version }}"
+          if gh release view "${version}" >/dev/null 2>&1; then
+            echo "Release ${version} already exists."
+            exit 0
+          fi
+          gh release create "${version}" \
+            --title "EduPage Menu ${version}" \
+            --generate-notes
