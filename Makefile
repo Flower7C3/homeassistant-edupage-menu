@@ -1,5 +1,5 @@
 DOMAIN := edupage_menu
-NAME := "EduPage Menu"
+NAME := EduPage Menu
 SRC := custom_components/$(DOMAIN)/
 MANIFEST := $(SRC)manifest.json
 BUMP := scripts/bump_manifest.py
