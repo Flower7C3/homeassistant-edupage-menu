@@ -29,6 +29,8 @@ Skopiuj katalog `custom_components/edupage_menu` do `config/custom_components/` 
 
 ## Konfiguracja
 
+[![Otwórz kreator dodawania integracji na swojej instancji HA.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=edupage_menu)
+
 **Ustawienia → Urządzenia i usługi → Dodaj integrację** → *EduPage Menu Calendar*.
 
 Podaj publiczny adres strony jadłospisu (strona **menu** EduPage, np. `https://szkola.example/menu/`).

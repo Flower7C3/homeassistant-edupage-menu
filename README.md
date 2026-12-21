@@ -29,6 +29,8 @@ Copy the folder `custom_components/edupage_menu` into your Home Assistant `confi
 
 ## Setup
 
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=edupage_menu)
+
 **Settings → Devices & services → Add integration** → *EduPage Menu Calendar*.
 
 Enter the public menu URL (EduPage **menu** page, e.g. `https://school.example/menu/`).
